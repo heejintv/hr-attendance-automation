@@ -1,11 +1,16 @@
 import os
+import platform
 import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
 
-# Windows 한글 폰트 (맑은 고딕) 설정 및 마이너스 깨짐 방지
-plt.rcParams['font.family'] = 'Malgun Gothic'
+# OS별 한글 폰트 설정 (Windows: 맑은 고딕, Linux/GitHub Actions: 나눔고딕)
+if platform.system() == 'Windows':
+    plt.rcParams['font.family'] = 'Malgun Gothic'
+else:
+    plt.rcParams['font.family'] = 'NanumGothic'
 plt.rcParams['axes.unicode_minus'] = False
+
 
 def generate_attendance_chart(df: pd.DataFrame, output_path: str = "data/attendance_summary_chart.png") -> str:
     """
